@@ -1,0 +1,294 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Materials"
+{
+    def Material "tof_purple"
+    {
+        color3f inputs:diffuseColor = (0.26327342, 0.03310476, 0.69207114)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/tof_purple/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/tof_purple.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/tof_purple.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/tof_purple.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/tof_purple.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "base_material"
+    {
+        color3f inputs:diffuseColor = (0.35153267, 0.3515327, 0.35153267)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/base_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/base_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/base_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/base_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/base_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_material"
+    {
+        color3f inputs:diffuseColor = (0, -3.7252903e-9, 0.9999999)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_2_material"
+    {
+        color3f inputs:diffuseColor = (0.051269297, 0.0512693, 0.051269293)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_3_material"
+    {
+        color3f inputs:diffuseColor = (0.99999994, 1, 0.9999999)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_5_material"
+    {
+        color3f inputs:diffuseColor = (0.26225105, 0.10702292, 0.0024276073)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_9_material"
+    {
+        color3f inputs:diffuseColor = (1, 0.26225105, -2.0452e-9)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_12_material"
+    {
+        color3f inputs:diffuseColor = (0.5647123, 0.5332768, 0.50288653)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+
+    def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_13_material"
+    {
+        color3f inputs:diffuseColor = (1, 2.0954758e-9, 1.8626451e-9)
+        float inputs:metallic = 0
+        float inputs:opacity = 1
+        float inputs:roughness = 0.5
+        token inputs:wrapMode = "repeat"
+        token outputs:displacement (
+            displayGroup = "Outputs"
+        )
+        token outputs:surface (
+            displayGroup = "Outputs"
+        )
+        prepend token outputs:surface.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material/PreviewSurface.outputs:surface>
+        token outputs:volume (
+            displayGroup = "Outputs"
+        )
+
+        def Shader "PreviewSurface" (
+            apiSchemas = ["NodeDefAPI"]
+        )
+        {
+            token info:id = "UsdPreviewSurface"
+            prepend color3f inputs:diffuseColor.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material.inputs:diffuseColor>
+            prepend float inputs:metallic.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material.inputs:metallic>
+            prepend float inputs:opacity.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material.inputs:opacity>
+            prepend float inputs:roughness.connect = </Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material.inputs:roughness>
+            token outputs:surface
+        }
+    }
+}
+

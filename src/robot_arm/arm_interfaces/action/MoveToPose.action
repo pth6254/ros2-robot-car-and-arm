@@ -1,0 +1,22 @@
+# 엔드이펙터(ee_link)를 base_link 기준 목표 위치/자세로 보낸다.
+# 시뮬레이터/실물과 무관하다 (서버는 FollowJointTrajectory 만 사용).
+
+# ---- Goal ----
+float64 x          # [m] base_link 기준
+float64 y          # [m]
+float64 z          # [m]
+float64 pitch      # [rad] 끝 링크가 바깥쪽 수평과 이루는 각, 아래가 + (0 = 수평, +pi/2 = 바닥)
+float64 duration   # [s] 이동 시간. 0 이하면 속도/가속도 제한에 맞춰 자동 계산.
+                   #     제한보다 짧으면 제한에 맞는 최소 시간으로 늘린다.
+---
+# ---- Result ----
+bool success
+string message
+float64[] joint_positions   # [rad] 종료 시점 관절각 (base_yaw, shoulder_pitch, elbow_pitch, wrist_pitch)
+float64 position_error      # [m] 종료 시점 ee_link 와 목표 사이 거리
+---
+# ---- Feedback ----
+float64 x                   # [m] 현재 ee_link 위치 (관절 상태로부터 FK)
+float64 y
+float64 z
+float64 distance_remaining  # [m] 목표까지 남은 거리

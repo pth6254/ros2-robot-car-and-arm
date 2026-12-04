@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<!--
+  4축 SG90 로봇암 - 유일한 로봇 기술 파일 (URDF/xacro 는 이것 하나만 유지한다).
+
+  인자
+    sim_mode := mock | mujoco | real
+        ros2_control hardware plugin 만 교체한다. 링크/관절은 모드와 무관하게 동일하다.
+        mock = ros2_control mock_components (물리 없이 명령을 그대로 상태로 돌려줌)
+        real = arm_hardware/ArduinoServoSystem (Arduino 시리얼)
+        (블록 정의: arm.ros2_control.xacro)
+    mujoco_model := sim_mode:=mujoco 일 때 MuJoCo 가 읽을 MJCF 경로
+        (arm_mujoco 의 generate_mjcf.py 가 이 xacro 로부터 생성한다. launch 가 넘겨준다)
+    mujoco_headless := true 면 MuJoCo 창을 띄우지 않는다
+    serial_port := sim_mode:=real 일 때 Arduino 시리얼 포트
+    velocity_scale / acceleration_scale := sim_mode:=real 일 때 hardware interface 의
+        속도/가속도 상한 (최대값 대비 비율, 기본 0.3)
+    params_file := 사양 yaml (기본: arm_description/config/arm_params.yaml)
+
+  관절 (모두 0 = 팔이 수직으로 선 자세)
+    base_yaw       : +z 축
+    shoulder_pitch : +y 축  (양의 각도 = +x 쪽으로 숙임)
+    elbow_pitch    : +y 축
+    wrist_pitch    : +y 축
+  기존 robot_arm/urdf/ros_arm.urdf 대비: base_yaw 만 부호 반대, pitch 3개는 같은 부호.
+-->
+<robot name="arm" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:arg name="sim_mode" default="mock"/>
+  <xacro:arg name="params_file" default="$(find arm_description)/config/arm_params.yaml"/>
+  <xacro:arg name="mujoco_model" default=""/>
+  <xacro:arg name="mujoco_headless" default="false"/>
+  <xacro:arg name="serial_port" default="/dev/ttyACM0"/>
+  <xacro:arg name="velocity_scale" default="0.3"/>
+  <xacro:arg name="acceleration_scale" default="0.3"/>
+
+  <xacro:property name="sim_mode" value="$(arg sim_mode)"/>
+  <xacro:unless value="${sim_mode in ['mock', 'mujoco', 'real'] or xacro.fatal('sim_mode must be mock | mujoco | real (got: ' + sim_mode + ')')}"/>
+
+  <xacro:property name="P" value="${xacro.load_yaml('$(arg params_file)')}"/>
+  <xacro:property name="G" value="${P['geometry']}"/>
+
+  <xacro:include filename="$(find arm_description)/urdf/arm_macros.xacro"/>
+
+  <!-- ================= 링크 ================= -->
+  <!-- 메시 원점 값은 기존 Onshape URDF 의 visual 원점을 새 링크 프레임으로 변환한 것 -->
+
+  <!-- 받침대를 바닥에 고정하는 루트 (MuJoCo 고정 베이스, KDL 루트 관성 경고 방지) -->
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <link name="base_link">
+    <xacro:mesh_visual file="base.stl"      xyz="0 0 0"     rpy="0 0 0" material="printed_gray"/>
+    <xacro:mesh_visual file="base_link.stl" xyz="0 0.065 0" rpy="0 0 0" material="printed_gray"/>
+    <xacro:sg90_visual xyz="0.00545 0 0.01885" rpy="${pi/2} 0 0"/>
+    <xacro:approx_inertial_collision shape="${P['shapes']['base_link']}" mass="${P['mass']['base_link']}"/>
+  </link>
+
+  <link name="shoulder_link">
+    <xacro:mesh_visual file="shoulder.stl"     xyz="0 0 0.001"          rpy="0 0 0" material="printed_gray"/>
+    <xacro:mesh_visual file="shoulder_top.stl" xyz="-0.04201 0 0.0008"  rpy="0 0 0" material="printed_gray"/>
+    <xacro:mesh_visual file="sg90_horn.stl"    xyz="0 0 0.001"          rpy="${pi/2} 0 0" material="sg90_white"/>
+    <xacro:sg90_visual xyz="0 0.02339 0.0258" rpy="${pi} ${pi/2} 0"/>
+    <xacro:approx_inertial_collision shape="${P['shapes']['shoulder_link']}" mass="${P['mass']['shoulder_link']}"/>
+  </link>
+
+  <link name="upper_arm_link">
+    <xacro:mesh_visual file="arm_1.stl"     xyz="-0.01501 0.02329 0.04" rpy="${pi} ${-pi/2} 0" material="printed_gray"/>
+    <xacro:mesh_visual file="sg90_horn.stl" xyz="0 0.00229 0"           rpy="${pi} ${-pi/2} 0" material="sg90_white"/>
+    <xacro:sg90_visual xyz="0 0.02344 0.07" rpy="${pi} ${pi/2} 0"/>
+    <xacro:approx_inertial_collision shape="${P['shapes']['upper_arm_link']}" mass="${P['mass']['upper_arm_link']}"/>
+  </link>
+
+  <link name="forearm_link">
+    <xacro:mesh_visual file="arm_1.stl"     xyz="-0.01501 0.02334 0.04" rpy="${pi} ${-pi/2} 0" material="printed_gray"/>
+    <xacro:mesh_visual file="sg90_horn.stl" xyz="0 0.00234 0"           rpy="${pi} ${-pi/2} 0" material="sg90_white"/>
+    <xacro:sg90_visual xyz="0 0.02349 0.07" rpy="${pi} ${pi/2} 0"/>
+    <xacro:approx_inertial_collision shape="${P['shapes']['forearm_link']}" mass="${P['mass']['forearm_link']}"/>
+  </link>
+
+  <link name="wrist_link">
+    <xacro:mesh_visual file="arm_end.stl"   xyz="0.01499 -0.00261 0.028" rpy="0 ${-pi/2} 0" material="printed_gray"/>
+    <xacro:mesh_visual file="sg90_horn.stl" xyz="0 0.00239 0"            rpy="${pi} ${-pi/2} 0" material="sg90_white"/>
+    <xacro:approx_inertial_collision shape="${P['shapes']['wrist_link']}" mass="${P['mass']['wrist_link']}"/>
+  </link>
+
+  <!-- 엔드이펙터 기준점: IK 의 목표 (x, y, z) 가 가리키는 점. 팔 평면(y=0) 위, z 가 손끝 방향 -->
+  <link name="ee_link"/>
+
+  <!-- VL53L0X ToF 센서. 자기 프레임의 +x 방향을 측정한다 (sensor_msgs/Range 규약) -->
+  <link name="tof_sensor">
+    <visual>
+      <geometry><box size="0.004 0.018 0.012"/></geometry>
+      <material name="tof_purple"/>
+    </visual>
+  </link>
+
+  <!-- ================= 관절 ================= -->
+  <xacro:arm_joint name="base_yaw" parent="base_link" child="shoulder_link"
+                   xyz="${G['base_yaw_origin'][0]} ${G['base_yaw_origin'][1]} ${G['base_yaw_origin'][2]}"
+                   axis="0 0 1" lim="${P['joints']['base_yaw']}"/>
+
+  <xacro:arm_joint name="shoulder_pitch" parent="shoulder_link" child="upper_arm_link"
+                   xyz="0 0 ${G['shoulder_height']}"
+                   axis="0 1 0" lim="${P['joints']['shoulder_pitch']}"/>
+
+  <xacro:arm_joint name="elbow_pitch" parent="upper_arm_link" child="forearm_link"
+                   xyz="0 0 ${G['upper_arm_length']}"
+                   axis="0 1 0" lim="${P['joints']['elbow_pitch']}"/>
+
+  <xacro:arm_joint name="wrist_pitch" parent="forearm_link" child="wrist_link"
+                   xyz="0 0 ${G['forearm_length']}"
+                   axis="0 1 0" lim="${P['joints']['wrist_pitch']}"/>
+
+  <joint name="wrist_to_ee" type="fixed">
+    <origin xyz="0 0 ${G['ee_length']}" rpy="0 0 0"/>
+    <parent link="wrist_link"/>
+    <child link="ee_link"/>
+  </joint>
+
+  <joint name="wrist_to_tof" type="fixed">
+    <origin xyz="${G['tof_xyz'][0]} ${G['tof_xyz'][1]} ${G['tof_xyz'][2]}" rpy="${-pi/2} ${-pi/2} 0"/>
+    <parent link="wrist_link"/>
+    <child link="tof_sensor"/>
+  </joint>
+
+  <!-- ================= ros2_control ================= -->
+  <xacro:include filename="$(find arm_description)/urdf/arm.ros2_control.xacro"/>
+  <xacro:arm_ros2_control sim_mode="${sim_mode}" joints="${P['joints']}" servo="${P['servo']}"
+                          mujoco_model="$(arg mujoco_model)" mujoco_headless="$(arg mujoco_headless)"
+                          serial_port="$(arg serial_port)"
+                          velocity_scale="$(arg velocity_scale)"
+                          acceleration_scale="$(arg acceleration_scale)"/>
+
+</robot>

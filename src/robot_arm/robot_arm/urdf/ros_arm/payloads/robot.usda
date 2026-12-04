@@ -1,0 +1,109 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "jdcobot100_urdf"
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+over "jdcobot100_urdf" (
+    prepend apiSchemas = ["IsaacRobotAPI"]
+)
+{
+    prepend rel isaac:physics:robotJoints = [
+        </jdcobot100_urdf/Physics/root_joint>,
+        </jdcobot100_urdf/Physics/base_shoulder>,
+        </jdcobot100_urdf/Physics/shoulder_arm1>,
+        </jdcobot100_urdf/Physics/arm1_arm2>,
+        </jdcobot100_urdf/Physics/arn2_end_arm>,
+        </jdcobot100_urdf/Physics/end_arm_tof>,
+    ]
+    prepend rel isaac:physics:robotLinks = [
+        </jdcobot100_urdf/Geometry/base_sub_assembly>,
+        </jdcobot100_urdf/Geometry/base_sub_assembly/shoulder_sub_assembly>,
+        </jdcobot100_urdf/Geometry/base_sub_assembly/shoulder_sub_assembly/arm_1_sub_asssembly>,
+        </jdcobot100_urdf/Geometry/base_sub_assembly/shoulder_sub_assembly/arm_1_sub_asssembly/arm_2_sub_asssembly_copy_1>,
+        </jdcobot100_urdf/Geometry/base_sub_assembly/shoulder_sub_assembly/arm_1_sub_asssembly/arm_2_sub_asssembly_copy_1/end_arm_sub_assembly>,
+        </jdcobot100_urdf/Geometry/base_sub_assembly/shoulder_sub_assembly/arm_1_sub_asssembly/arm_2_sub_asssembly_copy_1/end_arm_sub_assembly/tof_sensor>,
+    ]
+    token isaac:robotType = "Default"
+
+    over "Geometry"
+    {
+        over "base_sub_assembly" (
+            prepend apiSchemas = ["IsaacLinkAPI"]
+        )
+        {
+            over "shoulder_sub_assembly" (
+                prepend apiSchemas = ["IsaacLinkAPI"]
+            )
+            {
+                over "arm_1_sub_asssembly" (
+                    prepend apiSchemas = ["IsaacLinkAPI"]
+                )
+                {
+                    over "arm_2_sub_asssembly_copy_1" (
+                        prepend apiSchemas = ["IsaacLinkAPI"]
+                    )
+                    {
+                        over "end_arm_sub_assembly" (
+                            prepend apiSchemas = ["IsaacLinkAPI"]
+                        )
+                        {
+                            over "tof_sensor" (
+                                prepend apiSchemas = ["IsaacLinkAPI"]
+                            )
+                            {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    over "Physics"
+    {
+        over "root_joint" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "arn2_end_arm" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "arm1_arm2" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "shoulder_arm1" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "base_shoulder" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+
+        over "end_arm_tof" (
+            prepend apiSchemas = ["IsaacJointAPI"]
+        )
+        {
+        }
+    }
+}
+

@@ -1,0 +1,1744 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "jdcobot100_urdf"
+    doc = """Generated from Composed Stage of root layer /home/user/PROJECT/ROS2_MINI_PROJECT/src/robot_arm/urdf/ros_arm/.asset-transformer-oa60z5pd/payloads/base.usd
+"""
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "jdcobot100_urdf" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "jdcobot100_urdf"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.0465, -0.0465, 0), (0.0465, 0.0465, 0.2514), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.0465, -0.0465, 0), (0.0465, 0.0465, 0.24739997)]
+
+    def Scope "Materials"
+    {
+        def Material "tof_purple" (
+            instanceable = true
+            prepend references = @./materials.usda@</Materials/tof_purple>
+        )
+        {
+        }
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "base_sub_assembly"
+        {
+            def Xform "base" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/base>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "base_link" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/base_link>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0.065, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "shoulder_sub_assembly"
+            {
+                quatf xformOp:orient = (0.0000013267949, 1, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.0003, 0, 0.03815)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "shoulder" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/shoulder>
+                )
+                {
+                    quatd xformOp:orient = (0.000001326794859, -1, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "shoulder_top" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/shoulder_top>
+                )
+                {
+                    quatd xformOp:orient = (0.000001326794859, -1, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.0420059, 0.0000112134, -0.0008)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_1>
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "arm_1_sub_asssembly"
+                {
+                    quatf xformOp:orient = (0.49999815, 0.5, -0.5, 0.50000185)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.00408879, -0.03095)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "arm_1" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/arm_1>
+                    )
+                    {
+                        quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.04, 0.015, 0.0192)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_2>
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_1>
+                    )
+                    {
+                        quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, -0.7071080804, 0.7071054578)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, -0.0018)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "arm_2_sub_asssembly_copy_1"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07515, 0, 0.0000500002)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "arm_1" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/arm_1_1>
+                        )
+                        {
+                            quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.04, 0.015, 0.0192)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_3>
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_2>
+                        )
+                        {
+                            quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, -0.0018)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "end_arm_sub_assembly"
+                        {
+                            quatf xformOp:orient = (1, 0, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07515, 0, 0.0000500002)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "arm_end" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/arm_end>
+                            )
+                            {
+                                quatd xformOp:orient = (9.381839732e-7, 9.381873838e-7, 0.7071080804, 0.7071054578)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.028, -0.015, -0.0068)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_3>
+                            )
+                            {
+                                quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, -0.7071080804, 0.7071054578)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, -0.0018)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "tof_sensor"
+                            {
+                                quatf xformOp:orient = (0.0000013267949, 0, 0, 1)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.03, 0, 0.0067)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Cube "box" (
+                                    prepend apiSchemas = ["MaterialBindingAPI"]
+                                )
+                                {
+                                    float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+                                    rel material:binding = </jdcobot100_urdf/Materials/tof_purple>
+                                    double size = 1
+                                    quatf xformOp:orient = (1, 0, 0, 0)
+                                    float3 xformOp:scale = (0.004, 0.018, 0.012)
+                                    double3 xformOp:translate = (0, 0, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "arm_end_1" (
+                                displayName = "arm_end"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/arm_end_1>
+                                uiHints = {
+                                    string displayName = "arm_end"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (9.381839732e-7, 9.381873838e-7, 0.7071080804, 0.7071054578)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.028, -0.015, -0.0068)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_1" (
+                                displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_4>
+                                uiHints = {
+                                    string displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                                }
+                            )
+                            {
+                                quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, -0.7071080804, 0.7071054578)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, -0.0018)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "arm_1_1" (
+                            displayName = "arm_1"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/arm_1_2>
+                            uiHints = {
+                                string displayName = "arm_1"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.04, 0.015, 0.0192)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (-0.07, 0, 0.01935)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_1" (
+                            displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_4>
+                            uiHints = {
+                                string displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, 0, -0.0018)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "arm_1_1" (
+                        displayName = "arm_1"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/arm_1_2>
+                        uiHints = {
+                            string displayName = "arm_1"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, 0.7071080804, -0.7071054578)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.04, 0.015, 0.0192)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (-0.07, 0, 0.01935)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_1" (
+                        displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_4>
+                        uiHints = {
+                            string displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                        }
+                    )
+                    {
+                        quatd xformOp:orient = (9.381839732e-7, -9.381873838e-7, -0.7071080804, 0.7071054578)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, -0.0018)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "shoulder_1" (
+                    displayName = "shoulder"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/shoulder_1>
+                    uiHints = {
+                        string displayName = "shoulder"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.000001326794859, -1, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "shoulder_top_1" (
+                    displayName = "shoulder_top"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/shoulder_top_1>
+                    uiHints = {
+                        string displayName = "shoulder_top"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.000001326794859, -1, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.0420059, 0.0000112134, -0.0008)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_3_pe_a"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, -0.7071080804, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0, -0.001)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_1" (
+                    displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_4>
+                    uiHints = {
+                        string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                    }
+                )
+                {
+                    quatd xformOp:orient = (0.7071054578, 0, -0.7071080804, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (-0.00000594002, -0.0233888, -0.0258)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            def Xform "base_1" (
+                displayName = "base"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/base_1>
+                uiHints = {
+                    string displayName = "base"
+                }
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "base_link_1" (
+                displayName = "base_link"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/base_link_1>
+                uiHints = {
+                    string displayName = "base_link"
+                }
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0.065, 0)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__2"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__3"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__4"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__5"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__6"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__7"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__8"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__9"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__10"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__11"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__12"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_1" (
+                displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_4>
+                uiHints = {
+                    string displayName = "sg90___micro_servo_9g___tower_pro_1_pe_a__13"
+                }
+            )
+            {
+                quatd xformOp:orient = (0.7071054578, 0.7071080804, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0.00545, 0, 0.01885)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+

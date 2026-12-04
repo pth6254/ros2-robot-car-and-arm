@@ -1,0 +1,10 @@
+<library path="arm_hardware">
+  <class name="arm_hardware/ArduinoServoSystem"
+         type="arm_hardware::ArduinoServoSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>
+      Real 4-DOF arm: Arduino Uno driving 4 SG90 servos, text protocol over USB serial.
+      Position command, position/velocity state (state is the firmware's echo of the commanded position).
+    </description>
+  </class>
+</library>

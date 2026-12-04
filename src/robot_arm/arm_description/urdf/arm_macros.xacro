@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:property name="mesh_dir" value="package://arm_description/meshes"/>
+
+  <!-- ===== 재질 ===== -->
+  <material name="printed_gray"><color rgba="0.627 0.627 0.627 1"/></material>
+  <material name="sg90_blue"><color rgba="0 0 1 1"/></material>
+  <material name="sg90_dark"><color rgba="0.251 0.251 0.251 1"/></material>
+  <material name="sg90_white"><color rgba="1 1 1 1"/></material>
+  <material name="sg90_brown"><color rgba="0.549 0.361 0.031 1"/></material>
+  <material name="sg90_orange"><color rgba="1 0.549 0 1"/></material>
+  <material name="sg90_silver"><color rgba="0.776 0.757 0.737 1"/></material>
+  <material name="sg90_red"><color rgba="1 0 0 1"/></material>
+  <material name="tof_purple"><color rgba="0.55 0.2 0.85 1"/></material>
+
+  <!-- ===== 시각용 메시 ===== -->
+  <xacro:macro name="mesh_visual" params="file xyz rpy material">
+    <visual>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <geometry><mesh filename="${mesh_dir}/${file}"/></geometry>
+      <material name="${material}"/>
+    </visual>
+  </xacro:macro>
+
+  <!-- SG90 서보 본체 (CAD 파트 13개, 모두 같은 원점) -->
+  <xacro:macro name="sg90_visual" params="xyz rpy">
+    <xacro:mesh_visual file="sg90_01.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_blue"/>
+    <xacro:mesh_visual file="sg90_02.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_dark"/>
+    <xacro:mesh_visual file="sg90_03.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_white"/>
+    <xacro:mesh_visual file="sg90_04.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_white"/>
+    <xacro:mesh_visual file="sg90_05.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_brown"/>
+    <xacro:mesh_visual file="sg90_06.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_white"/>
+    <xacro:mesh_visual file="sg90_07.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_white"/>
+    <xacro:mesh_visual file="sg90_08.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_white"/>
+    <xacro:mesh_visual file="sg90_09.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_orange"/>
+    <xacro:mesh_visual file="sg90_10.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_blue"/>
+    <xacro:mesh_visual file="sg90_11.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_blue"/>
+    <xacro:mesh_visual file="sg90_12.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_silver"/>
+    <xacro:mesh_visual file="sg90_13.stl" xyz="${xyz}" rpy="${rpy}" material="sg90_red"/>
+  </xacro:macro>
+
+  <!-- ===== 관성 + 충돌: 박스/실린더 근사 (균일 밀도) =====
+       shape: arm_params.yaml 의 shapes.<link> 항목, mass: [kg] -->
+  <xacro:macro name="approx_inertial_collision" params="shape mass">
+    <xacro:property name="c" value="${shape['xyz']}"/>
+    <xacro:if value="${shape['type'] == 'box'}">
+      <xacro:property name="sx" value="${shape['size'][0]}"/>
+      <xacro:property name="sy" value="${shape['size'][1]}"/>
+      <xacro:property name="sz" value="${shape['size'][2]}"/>
+      <inertial>
+        <origin xyz="${c[0]} ${c[1]} ${c[2]}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${mass * (sy*sy + sz*sz) / 12.0}" ixy="0" ixz="0"
+                 iyy="${mass * (sx*sx + sz*sz) / 12.0}" iyz="0"
+                 izz="${mass * (sx*sx + sy*sy) / 12.0}"/>
+      </inertial>
+      <collision>
+        <origin xyz="${c[0]} ${c[1]} ${c[2]}" rpy="0 0 0"/>
+        <geometry><box size="${sx} ${sy} ${sz}"/></geometry>
+      </collision>
+    </xacro:if>
+    <xacro:if value="${shape['type'] == 'cylinder'}">
+      <xacro:property name="r" value="${shape['radius']}"/>
+      <xacro:property name="l" value="${shape['length']}"/>
+      <inertial>
+        <origin xyz="${c[0]} ${c[1]} ${c[2]}" rpy="0 0 0"/>
+        <mass value="${mass}"/>
+        <inertia ixx="${mass * (3.0*r*r + l*l) / 12.0}" ixy="0" ixz="0"
+                 iyy="${mass * (3.0*r*r + l*l) / 12.0}" iyz="0"
+                 izz="${mass * r*r / 2.0}"/>
+      </inertial>
+      <collision>
+        <origin xyz="${c[0]} ${c[1]} ${c[2]}" rpy="0 0 0"/>
+        <geometry><cylinder radius="${r}" length="${l}"/></geometry>
+      </collision>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- ===== 회전 관절 (한계는 arm_params.yaml 의 joints.<name>) ===== -->
+  <xacro:macro name="arm_joint" params="name parent child xyz axis lim">
+    <joint name="${name}" type="revolute">
+      <origin xyz="${xyz}" rpy="0 0 0"/>
+      <parent link="${parent}"/>
+      <child link="${child}"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${radians(lim['lower'])}" upper="${radians(lim['upper'])}"
+             velocity="${radians(lim['velocity'])}" effort="${lim['effort']}"/>
+    </joint>
+  </xacro:macro>
+
+</robot>

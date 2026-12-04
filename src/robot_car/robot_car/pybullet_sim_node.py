@@ -15,7 +15,7 @@ try:
     import pybullet_data
 except ImportError:
     raise SystemExit('pybullet 을 찾을 수 없습니다. venv 를 활성화했는지 확인하세요:\n'
-                     '    source <프로젝트 폴더>/env.sh')
+                     '    source <프로젝트 폴더>/venv/bin/activate')
 import rclpy
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import TransformStamped, Twist

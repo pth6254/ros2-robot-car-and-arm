@@ -24,6 +24,7 @@ SOFTWARE.*/
  * 로봇팔 디지털 트윈 펌웨어
  *
  * [PC -> Arduino] 명령 : "a90b90c90d90e"   (a=base, b=shoulder, c=upperarm, d=lowerarm, 단위 deg)
+ *                        소수도 받는다: "a90.5b12.3c90.0d90.0e" (정수 명령과 호환)
  * [Arduino -> PC] 상태 : "s90.0,90.0,90.0,90.0\n"  (STATE_PERIOD_MS 마다, 현재 서보 위치)
  *                 시작 : "Robot Arm Ready ..."
  *
@@ -126,7 +127,7 @@ void parseCommand(const char *cmd) {
     if (p == NULL) continue;
     p++;
     if (*p < '0' || *p > '9') continue;
-    targetDeg[i] = constrain(atoi(p), 0, 180);
+    targetDeg[i] = constrain(atof(p), 0.0, 180.0);
   }
 }
 

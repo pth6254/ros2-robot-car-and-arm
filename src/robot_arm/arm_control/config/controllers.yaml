@@ -1,0 +1,43 @@
+# ros2_control 컨트롤러 설정. sim_mode(mock / mujoco / real) 와 무관하게 같은 파일을 쓴다.
+#
+# 상위 코드가 쓰는 인터페이스는 이것 하나다:
+#   /arm_controller/follow_joint_trajectory  (control_msgs/action/FollowJointTrajectory)
+
+controller_manager:
+  ros__parameters:
+    # 제어 주기 [Hz]. SG90 의 PWM 주기(50 Hz)에 맞췄다. 그보다 빨리 보내도 서보가 반영하지 못한다.
+    update_rate: 50
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+arm_controller:
+  ros__parameters:
+    joints:
+      - base_yaw
+      - shoulder_pitch
+      - elbow_pitch
+      - wrist_pitch
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+      - velocity
+    # 위치 명령을 그대로 내보낸다 (SG90 은 서보 내부에서 위치 제어를 한다)
+    open_loop_control: false
+    allow_partial_joints_goal: false
+    # 궤적 끝에서는 반드시 정지
+    allow_nonzero_velocity_at_trajectory_end: false
+    constraints:
+      # 궤적 종료 후 goal 허용오차 안에 들어올 때까지 기다리는 시간 [s]
+      goal_time: 1.0
+      stopped_velocity_tolerance: 0.05
+      # 관절별 goal 허용오차 [rad] (0.02 rad = 약 1.1 도).
+      # TODO(user): 실물/MuJoCo 추종 성능을 본 뒤 조정 (5~6단계)
+      base_yaw:       {goal: 0.02}
+      shoulder_pitch: {goal: 0.02}
+      elbow_pitch:    {goal: 0.02}
+      wrist_pitch:    {goal: 0.02}

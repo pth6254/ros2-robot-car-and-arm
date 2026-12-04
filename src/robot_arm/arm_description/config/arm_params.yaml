@@ -1,0 +1,89 @@
+# 4축 로봇암 사양 -- 단일 출처(single source of truth).
+#   - urdf/arm.urdf.xacro 가 xacro.load_yaml 로 읽는다.
+#   - 이후 단계의 IK(arm_motion), MJCF 생성도 이 파일의 값을 쓴다.
+#
+# 좌표 규약: base_link 원점 = 받침대 바닥 중심, z 위쪽, x 앞쪽.
+#            모든 관절 0 rad = 팔이 수직으로 똑바로 선 자세 (= 서보 90도).
+#            pitch 관절은 +y 축 회전 -> 양(+)의 각도는 +x(앞)쪽으로 숙인다.
+
+# ---- 기구학 치수 [m] : Onshape CAD (기존 robot_arm/urdf/ros_arm.urdf) 에서 추출 ----
+geometry:
+  base_yaw_origin: [0.0003, 0.0, 0.03815]  # base_link -> base_yaw 축 (받침대 위 회전축)
+  shoulder_height: 0.03095    # base_yaw 관절 -> shoulder_pitch 축 (L0 = 0.03815 + 0.03095 = 0.0691)
+  upper_arm_length: 0.07515   # L1: shoulder_pitch 축 -> elbow_pitch 축
+  forearm_length: 0.07515     # L2: elbow_pitch 축 -> wrist_pitch 축
+  # L3: wrist_pitch 축 -> 엔드이펙터 기준점(ee_link).
+  # TODO(user): 지금은 기존 URDF의 ToF 센서 위치(0.030)를 그대로 썼다. 기존 URDF에도
+  #             "실제 장착 후 실측값으로 수정" 이라고 되어 있으므로 실측 필요.
+  ee_length: 0.030
+  # ToF 센서(VL53L0X) 장착 위치: wrist_link 기준. TODO(user): 실측 (기존 URDF 값)
+  tof_xyz: [0.0, 0.01089, 0.030]
+
+# ---- 관절 한계 ----
+# lower/upper [deg] = 소프트 리밋. URDF, IK, MuJoCo, 실물 hardware interface 가 모두 이 값을 쓴다.
+#   기존 URDF 의 ±90도와, 아래 servo 보정값으로 서보(0~180도)가 실제로 닿는 범위의 교집합이다.
+#     shoulder_pitch: 서보 닿는 범위 [-172.7, +7.3]  -> [-90, +7.3]
+#     elbow_pitch   : 서보 닿는 범위 [-151.8, +28.2] -> [-90, +28.2]
+#   실물 hardware interface 는 이 범위가 서보 0~180도를 벗어나면 시작을 거부한다.
+#   TODO(user): -90 쪽 한계와 base/wrist 의 ±90 은 기구 간섭을 실측한 값이 아니다 (기존 URDF 값).
+#               실물에서 닿기 전에 부딪히는 자세가 있으면 그 각도로 줄여야 한다.
+# velocity [deg/s], effort [N*m]
+#   SG90 데이터시트(4.8V 무부하): 0.1 s/60deg = 600 deg/s, 정지 토크 1.8 kgf*cm = 0.176 N*m
+#   TODO(user): 실측값 아님. (참고: 현재 Arduino 펌웨어는 120 deg/s 로 제한 중)
+# acceleration [deg/s^2]
+#   TODO(user): 임시값(PLACEHOLDER). SG90 데이터시트에 가속도 값이 없어 근거 없이 넣은 숫자다.
+#   MoveToPose 서버가 이동 시간을 정할 때 (이 값 x acceleration_scale 30%) 를 상한으로 쓴다.
+#   URDF 에는 들어가지 않는다. 실물 거동을 본 뒤 정해야 한다 (6단계).
+joints:
+  base_yaw:       {lower: -90.0, upper: 90.0, velocity: 600.0, acceleration: 600.0, effort: 0.176}
+  shoulder_pitch: {lower: -90.0, upper: 7.3,  velocity: 600.0, acceleration: 600.0, effort: 0.176}
+  elbow_pitch:    {lower: -90.0, upper: 28.2, velocity: 600.0, acceleration: 600.0, effort: 0.176}
+  wrist_pitch:    {lower: -90.0, upper: 90.0, velocity: 600.0, acceleration: 600.0, effort: 0.176}
+
+# ---- 서보 보정 (실물) ----
+#   서보 각도[deg] = 90 + direction * 관절각[deg] + offset
+#   channel: 펌웨어 채널 (0=a/D3, 1=b/D4, 2=c/D5, 3=d/D6)
+#   값의 출처: robot_arm/config/arm_calibration.yaml (기존 디지털 트윈에서 맞춘 값).
+#   base_yaw 는 새 URDF 에서 회전 방향이 반대라 direction 부호만 뒤집었다.
+#   TODO(user): 서보를 다시 조립했거나 혼을 다시 끼웠다면 값이 달라진다. 실물 첫 구동 때 확인.
+servo:
+  base_yaw:       {channel: 0, direction: 1,  offset: 0.0}
+  shoulder_pitch: {channel: 1, direction: -1, offset: -82.7}
+  elbow_pitch:    {channel: 2, direction: -1, offset: -61.8}
+  wrist_pitch:    {channel: 3, direction: -1, offset: 0.0}
+
+# ---- 링크 질량 [kg] ----
+# TODO(user): 전부 임시값(PLACEHOLDER)이다. 실측하지 않았다.
+#   RViz 확인(1단계)과 mock 에는 영향이 없지만 MuJoCo 동역학에는 그대로 반영되므로
+#   MuJoCo 단계(5단계) 전에 저울로 잰 값(서보 포함, 링크별)으로 바꿔야 한다.
+#   (참고: SG90 서보 1개 = 9 g, 데이터시트)
+mass:
+  base_link: 0.050
+  shoulder_link: 0.030
+  upper_arm_link: 0.020
+  forearm_link: 0.020
+  wrist_link: 0.008
+
+# ---- 관성/충돌 근사 형상 [m] : 메시 바운딩 박스에서 계산 ----
+# 관성 텐서는 이 형상 + 위 질량으로 균일 밀도 가정하여 계산한다 (xacro 매크로).
+# size: 박스 [x, y, z] / 실린더 radius, length.  xyz: 링크 프레임 기준 형상 중심.
+shapes:
+  base_link:      {type: cylinder, radius: 0.0465, length: 0.040, xyz: [0.0, 0.0, 0.020]}
+  shoulder_link:  {type: box, size: [0.080, 0.080, 0.0466], xyz: [0.0, 0.0, 0.0205]}
+  upper_arm_link: {type: box, size: [0.020, 0.0368, 0.110], xyz: [0.0, 0.0157, 0.035]}
+  forearm_link:   {type: box, size: [0.020, 0.0368, 0.110], xyz: [0.0, 0.0157, 0.035]}
+  wrist_link:     {type: box, size: [0.020, 0.027, 0.048],  xyz: [0.0, 0.0109, 0.004]}
+
+# ---- MuJoCo 모델 파라미터 (arm_mujoco/scripts/generate_mjcf.py 가 MJCF 를 만들 때 사용) ----
+# 서보(SG90) 모델: 관절마다 position 액추에이터 1개.
+#   토크 = kp * (목표각 - 현재각) - kv * 각속도,  |토크| <= joints.<name>.effort
+# TODO(user): timestep 을 뺀 값은 전부 임시값(PLACEHOLDER)이다. 실측/식별한 값이 아니다.
+#   시뮬레이션이 안정적으로 도는 범위에서 고른 숫자일 뿐이고, 실물 서보의 응답과 맞는다는
+#   근거가 없다. 7단계(시스템 식별)에서 실물 응답에 맞춰 정한다.
+mujoco:
+  timestep: 0.001       # [s]
+  kp: 10.0              # [N*m/rad] 서보 위치 게인
+  dampratio: 1.0        # 서보 감쇠비 (1 = 임계 감쇠). kv 는 MuJoCo 가 이 값에서 계산
+  armature: 1.0e-4      # [kg*m^2] 감속기 뒤에서 본 모터 회전자 관성
+  damping: 0.0          # [N*m*s/rad] 관절 점성 마찰
+  frictionloss: 0.0     # [N*m] 관절 건마찰

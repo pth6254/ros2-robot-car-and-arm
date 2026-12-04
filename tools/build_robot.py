@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """robot_layout.yaml -> URDF 생성 + 배치 검사 + PyBullet 주행 테스트 + RViz 갱신.
 
-    source env.sh
+    source /opt/ros/jazzy/setup.bash && source install/setup.bash   # + pybullet 이 있는 venv
     python3 tools/build_robot.py            # 전부 실행
     python3 tools/build_robot.py --no-sim   # 주행 테스트 생략
     python3 tools/build_robot.py --no-reload
@@ -492,7 +492,7 @@ def sim_test(urdf_path, params):
         import pybullet as p
         import pybullet_data
     except ImportError:
-        return None, '(pybullet 없음: source env.sh 후 실행하면 주행 테스트도 합니다)'
+        return None, '(pybullet 없음: pybullet 이 설치된 venv 를 켜고 실행하면 주행 테스트도 합니다)'
     ns = {}
     exec(params, ns)
     r_, sep, vmax = ns['WHEEL_RADIUS'], ns['WHEEL_SEPARATION'], ns['MAX_WHEEL_SPEED']
@@ -560,7 +560,7 @@ def reload_rviz(urdf):
         from rcl_interfaces.msg import Parameter, ParameterType, ParameterValue
         from rcl_interfaces.srv import SetParameters
     except ImportError:
-        return 'rclpy 없음 (source env.sh 필요)'
+        return 'rclpy 없음 (source /opt/ros/jazzy/setup.bash 필요)'
     rclpy.init()
     node = rclpy.create_node('build_robot_reloader')
     try:

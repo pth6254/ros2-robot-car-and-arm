@@ -1,0 +1,90 @@
+<?xml version="1.0"?>
+<!--
+  ros2_control 블록. sim_mode 에 따라 hardware plugin 만 바뀌고,
+  관절/인터페이스 구성(position 명령, position+velocity 상태)은 모든 모드에서 동일하다.
+
+    mock   : mock_components/GenericSystem  (물리 없음. 명령 위치가 곧 상태)
+    mujoco : mujoco_ros2_control/MujocoSystemInterface  (MJCF 의 position 액추에이터를 구동)
+    real   : arm_hardware/ArduinoServoSystem  (Arduino Uno + SG90, USB 시리얼)
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="arm_ros2_control" params="sim_mode joints servo mujoco_model:='' mujoco_headless:=false
+                                               serial_port:=/dev/ttyACM0
+                                               velocity_scale:=0.3 acceleration_scale:=0.3">
+
+    <xacro:macro name="arm_joint_interfaces" params="name">
+      <joint name="${name}">
+        <command_interface name="position">
+          <param name="min">${radians(joints[name]['lower'])}</param>
+          <param name="max">${radians(joints[name]['upper'])}</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <!-- 실물(real) hardware interface 가 쓰는 값. mock / mujoco 는 무시한다 -->
+        <param name="servo_channel">${servo[name]['channel']}</param>
+        <param name="servo_direction">${servo[name]['direction']}</param>
+        <param name="servo_offset_deg">${servo[name]['offset']}</param>
+        <param name="max_velocity">${radians(joints[name]['velocity'])}</param>
+        <param name="max_acceleration">${radians(joints[name]['acceleration'])}</param>
+      </joint>
+    </xacro:macro>
+
+    <xacro:if value="${sim_mode == 'mock'}">
+      <ros2_control name="arm_system" type="system">
+        <hardware>
+          <plugin>mock_components/GenericSystem</plugin>
+          <!-- 위치 명령을 미분해서 velocity 상태도 채운다 -->
+          <param name="calculate_dynamics">true</param>
+        </hardware>
+        <xacro:arm_joint_interfaces name="base_yaw"/>
+        <xacro:arm_joint_interfaces name="shoulder_pitch"/>
+        <xacro:arm_joint_interfaces name="elbow_pitch"/>
+        <xacro:arm_joint_interfaces name="wrist_pitch"/>
+      </ros2_control>
+    </xacro:if>
+
+    <xacro:if value="${sim_mode == 'mujoco'}">
+      <ros2_control name="arm_system" type="system">
+        <hardware>
+          <plugin>mujoco_ros2_control/MujocoSystemInterface</plugin>
+          <param name="mujoco_model">${mujoco_model}</param>
+          <param name="headless">${mujoco_headless}</param>
+          <!-- 1.0 = 실시간 -->
+          <param name="sim_speed_factor">1.0</param>
+        </hardware>
+        <xacro:arm_joint_interfaces name="base_yaw"/>
+        <xacro:arm_joint_interfaces name="shoulder_pitch"/>
+        <xacro:arm_joint_interfaces name="elbow_pitch"/>
+        <xacro:arm_joint_interfaces name="wrist_pitch"/>
+      </ros2_control>
+    </xacro:if>
+
+    <xacro:if value="${sim_mode == 'real'}">
+      <ros2_control name="arm_system" type="system">
+        <hardware>
+          <plugin>arm_hardware/ArduinoServoSystem</plugin>
+          <param name="port">${serial_port}</param>
+          <param name="baudrate">115200</param>
+          <!-- 안전 상한: 관절 최대 속도/가속도 대비 비율 -->
+          <param name="velocity_scale">${velocity_scale}</param>
+          <param name="acceleration_scale">${acceleration_scale}</param>
+          <!-- 펌웨어 상태가 이 시간[s] 동안 안 오면 hardware 오류로 처리 -->
+          <param name="state_timeout">1.0</param>
+          <!-- 포트를 연 뒤(Uno 리셋) 첫 상태를 기다리는 한도 [s] -->
+          <param name="startup_timeout">5.0</param>
+        </hardware>
+        <xacro:arm_joint_interfaces name="base_yaw"/>
+        <xacro:arm_joint_interfaces name="shoulder_pitch"/>
+        <xacro:arm_joint_interfaces name="elbow_pitch"/>
+        <xacro:arm_joint_interfaces name="wrist_pitch"/>
+      </ros2_control>
+    </xacro:if>
+
+  </xacro:macro>
+
+</robot>

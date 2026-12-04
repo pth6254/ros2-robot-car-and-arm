@@ -14,7 +14,7 @@ ROS 2 Jazzy로 만든 소형 로봇 프로젝트 모음입니다.
 | 패키지 | 언어 | 내용 |
 |---|---|---|
 | [`robot_car`](src/robot_car) | Python | 2륜 차동구동 로봇카: URDF, PyBullet 시뮬레이션, WASD 조종, USB 시리얼 / WiFi(TCP) 브리지, IMU·IR 센서 토픽 |
-| [`robot_arm`](src/robot_arm) | Python | 4축 SG90 로봇팔 디지털 트윈 (명령 vs 실제 상태 비교), 가상 ToF 센서로 만든 간이 2D LiDAR 스캐너 |
+| [`robot_arm`](src/robot_arm/robot_arm) | Python | 4축 SG90 로봇팔 디지털 트윈 (명령 vs 실제 상태 비교), 가상 ToF 센서로 만든 간이 2D LiDAR 스캐너 |
 | [`cv_red_center`](src/cv_red_center) | C++ | OpenCV로 웹캠에서 빨간 물체를 검출해 중심 좌표 발행 (런타임 파라미터 변경 지원) |
 | [`cv_msg`](src/cv_msg) | msg | 커스텀 메시지 `MsgCenter` (x, y) |
 | [`arduino/`](arduino) | C++ (Arduino) | 로봇카 모터 펌웨어: Arduino Uno 버전, ESP32 버전 (WiFi, 자이로 직진 보정, IR 정지, 워치독) |
@@ -110,9 +110,11 @@ sudo apt install ros-jazzy-desktop ros-jazzy-joint-state-publisher-gui libopencv
 python3 -m venv --system-site-packages venv
 venv/bin/pip install -r requirements.txt
 
-# 2) 빌드 (env.sh: ROS2 + venv + 워크스페이스 활성화, colcon 을 venv python 으로 실행)
-source env.sh
-colcon build --symlink-install
+# 2) 빌드 (ROS2 + venv 활성화 후, colcon 을 venv python 으로 실행
+#    -> 노드 실행 스크립트가 venv python 을 써서 pybullet 을 찾을 수 있음)
+source /opt/ros/jazzy/setup.bash
+source venv/bin/activate
+python3 -m colcon build --symlink-install
 source install/setup.bash
 ```
 
@@ -145,7 +147,7 @@ ros2 launch cv_red_center red_center.launch.py
 |---|---|---|
 | `arduino/robot_car_motor` | Arduino Uno | USB 시리얼 전용 |
 | `arduino/robot_car_motor_esp32` | ESP32 DevKit | 라이브러리: `MPU6050` (Electronic Cats, I2Cdev 포함) |
-| `src/robot_arm/arduino/ros_control` | Arduino Uno | 서보 4개 |
+| `src/robot_arm/robot_arm/arduino/ros_control` | Arduino Uno | 서보 4개 |
 
 ESP32는 업로드 전에 WiFi 설정 파일을 만들어야 합니다. `wifi_config.h`는 git에 올라가지 않습니다.
 
@@ -165,11 +167,12 @@ cp wifi_config.example.h wifi_config.h   # SSID / 비밀번호 입력 (2.4GHz)
 │   └── robot_car_motor_esp32/    # ESP32 모터 펌웨어 (WiFi, IMU, IR)
 ├── src/
 │   ├── robot_car/                # 로봇카 (launch, urdf, config, rviz, 노드)
-│   ├── robot_arm/                # 로봇팔 (launch, urdf, meshes, config, 노드, 펌웨어)
+│   ├── robot_arm/
+│   │   ├── robot_arm/            # 로봇팔 디지털 트윈 (launch, urdf, meshes, config, 노드, 펌웨어)
+│   │   └── arm_*/                # 4축 로봇암 Sim-to-Real 프로젝트 (src/robot_arm/CLAUDE.md 참고)
 │   ├── cv_red_center/            # OpenCV C++ 노드
 │   └── cv_msg/                   # 커스텀 메시지
 ├── tools/build_robot.py          # YAML → URDF 생성기 + 검사 + 주행 테스트
-├── env.sh                        # 개발 환경 활성화
 └── requirements.txt
 ```
 

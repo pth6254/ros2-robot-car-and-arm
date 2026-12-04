@@ -1,0 +1,1724 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    upAxis = "Z"
+)
+
+def Scope "Instances"
+{
+    def Xform "base" (
+        prepend references = @./geometries.usd@</Geometries/base>
+    )
+    {
+        over "base" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base/VisualMaterials/base_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "base_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_1" (
+        prepend references = @./geometries.usd@</Geometries/base>
+    )
+    {
+        over "base" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "base_link" (
+        prepend references = @./geometries.usd@</Geometries/base_link>
+    )
+    {
+        over "base_link" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/base_link/VisualMaterials/base_link_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "base_link_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "base_link_1" (
+        prepend references = @./geometries.usd@</Geometries/base_link>
+    )
+    {
+        over "base_link" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_14_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_14_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_27_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_27_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_40_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_40_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_2_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_15_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_15_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_28_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_28_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__2_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_41_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_41_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_2_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__2_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__2>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__2" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_3_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_16_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_16_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_29_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_29_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__3_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_42_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_42_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__3_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__3>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__3" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_4_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_4_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_17_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_17_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_30_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_30_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__4_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_43_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_43_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__4_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__4>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__4" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_5_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_18_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_18_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_31_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_31_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__5_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_44_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_44_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_5_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__5_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__5>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__5" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_6_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_6_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_19_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_19_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_32_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_32_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__6_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_45_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_45_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__6_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__6>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__6" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_7_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_7_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_20_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_20_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_33_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_33_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__7_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_46_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_46_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__7_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__7>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__7" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_8_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_8_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_21_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_21_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_34_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_34_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__8_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_47_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_47_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__8_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__8>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__8" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_9_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_22_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_22_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_35_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_35_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__9_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_48_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_48_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_9_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__9_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__9>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__9" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_10_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_10_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_23_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_23_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_36_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_36_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__10_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_49_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_49_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__10_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__10>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__10" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_11_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_11_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_24_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_24_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_37_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_37_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__11_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_50_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_50_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__11_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__11>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__11" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_12_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_25_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_25_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_38_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_38_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__12_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_51_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_51_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_12_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__12_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__12>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__12" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_13_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_26_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_26_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_39_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_39_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_1_pe_a__13_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_1_pe_a_52_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_1_pe_a_52_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_13_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_1_pe_a__13_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_1_pe_a__13>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_1_pe_a__13" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "shoulder" (
+        prepend references = @./geometries.usd@</Geometries/shoulder>
+    )
+    {
+        over "shoulder" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/shoulder/VisualMaterials/shoulder_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "shoulder_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "shoulder_1" (
+        prepend references = @./geometries.usd@</Geometries/shoulder>
+    )
+    {
+        over "shoulder" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "shoulder_top" (
+        prepend references = @./geometries.usd@</Geometries/shoulder_top>
+    )
+    {
+        over "shoulder_top" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/shoulder_top/VisualMaterials/shoulder_top_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "shoulder_top_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "shoulder_top_1" (
+        prepend references = @./geometries.usd@</Geometries/shoulder_top>
+    )
+    {
+        over "shoulder_top" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_3_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_3_pe_a/VisualMaterials/sg90___micro_servo_9g___tower_pro_3_pe_a_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_3_pe_a_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_1" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_3_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_1/VisualMaterials/sg90___micro_servo_9g___tower_pro_3_pe_a_2_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_3_pe_a_2_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_2" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_3_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_2/VisualMaterials/sg90___micro_servo_9g___tower_pro_3_pe_a_3_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_3_pe_a_3_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_3" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_3_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/sg90___micro_servo_9g___tower_pro_3_pe_a_3/VisualMaterials/sg90___micro_servo_9g___tower_pro_3_pe_a_4_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "sg90___micro_servo_9g___tower_pro_3_pe_a_4_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/sg90___micro_servo_9g___tower_pro_1_pe_a_3_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "sg90___micro_servo_9g___tower_pro_3_pe_a_4" (
+        prepend references = @./geometries.usd@</Geometries/sg90___micro_servo_9g___tower_pro_3_pe_a>
+    )
+    {
+        over "sg90___micro_servo_9g___tower_pro_3_pe_a" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "arm_1" (
+        prepend references = @./geometries.usd@</Geometries/arm_1>
+    )
+    {
+        over "arm_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/arm_1/VisualMaterials/arm_1_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "arm_1_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "arm_1_1" (
+        prepend references = @./geometries.usd@</Geometries/arm_1>
+    )
+    {
+        over "arm_1" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/arm_1_1/VisualMaterials/arm_1_2_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "arm_1_2_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "arm_1_2" (
+        prepend references = @./geometries.usd@</Geometries/arm_1>
+    )
+    {
+        over "arm_1" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+
+    def Xform "arm_end" (
+        prepend references = @./geometries.usd@</Geometries/arm_end>
+    )
+    {
+        over "arm_end" (
+            apiSchemas = ["MaterialBindingAPI"]
+        )
+        {
+            custom rel material:binding
+            prepend rel material:binding = </Instances/arm_end/VisualMaterials/arm_end_material>
+        }
+
+        def Scope "VisualMaterials"
+        {
+            def Material "arm_end_material" (
+                instanceable = true
+                prepend references = @./materials.usda@</Materials/base_material>
+            )
+            {
+            }
+        }
+    }
+
+    def Xform "arm_end_1" (
+        prepend references = @./geometries.usd@</Geometries/arm_end>
+    )
+    {
+        over "arm_end" (
+            apiSchemas = ["PhysicsCollisionAPI", "NewtonCollisionAPI", "PhysicsMeshCollisionAPI", "NewtonMeshCollisionAPI"]
+        )
+        {
+            token physics:approximation = "convexHull"
+            token purpose = "guide"
+        }
+    }
+}
+
