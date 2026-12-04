@@ -1,4 +1,4 @@
-// Arduino 펌웨어(robot_arm/arduino/ros_control)와 주고받는 문자열, 관절각 <-> 서보각 변환.
+// Arduino 펌웨어(arm_hardware/firmware/arm_servo_firmware)와 주고받는 문자열, 관절각 <-> 서보각 변환.
 //
 //   PC -> Arduino : "a90.0b90.0c90.0d90.0e"      (채널 a~d 의 목표 서보 각도 [deg])
 //   Arduino -> PC : "s90.0,90.0,90.0,90.0\n"     (현재 서보 각도 [deg], 20 Hz)

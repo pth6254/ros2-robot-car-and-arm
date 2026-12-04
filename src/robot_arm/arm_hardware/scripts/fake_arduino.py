@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""가짜 Arduino: 로봇팔 펌웨어(ros_control.ino)를 흉내 내는 가상 시리얼 포트.
+"""가짜 Arduino: 로봇팔 펌웨어(firmware/arm_servo_firmware)를 흉내 내는 가상 시리얼 포트.
 
 실물 없이 sim_mode:=real 경로(arm_hardware)를 시험할 때 쓴다.
 

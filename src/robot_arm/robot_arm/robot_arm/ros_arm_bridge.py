@@ -230,7 +230,7 @@ class ArmTwinBridge(Node):
         else:
             self.next_connect_try = now + 5.0
             self.get_logger().warn(
-                f'{port}: 로봇팔 펌웨어 응답 없음 (ros_control.ino 업로드 확인). 5초 후 재시도',
+                f'{port}: 로봇팔 펌웨어 응답 없음 (arm_servo_firmware.ino 업로드 확인). 5초 후 재시도',
                 throttle_duration_sec=30.0)
 
     def read_serial(self):

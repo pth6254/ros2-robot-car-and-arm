@@ -42,7 +42,7 @@ joints:
 
 # ---- 서보 보정 (실물) ----
 #   서보 각도[deg] = 90 + direction * 관절각[deg] + offset
-#   channel: 펌웨어 채널 (0=a/D3, 1=b/D4, 2=c/D5, 3=d/D6)
+#   channel: 펌웨어 채널 (0=a/D3, 1=b/D4, 2=c/D5, 3=d/D6). 펌웨어 arm_hardware/firmware/arm_servo_firmware
 #   값의 출처: robot_arm/config/arm_calibration.yaml (기존 디지털 트윈에서 맞춘 값).
 #   base_yaw 는 새 URDF 에서 회전 방향이 반대라 direction 부호만 뒤집었다.
 #   TODO(user): 서보를 다시 조립했거나 혼을 다시 끼웠다면 값이 달라진다. 실물 첫 구동 때 확인.

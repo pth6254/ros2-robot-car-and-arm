@@ -20,10 +20,15 @@ MuJoCo → 실물 순서로 돌려서 Sim-to-Real을 검증한다.
 - MuJoCo 모드에 필요한 apt 패키지: `sudo apt install ros-jazzy-mujoco-ros2-control` (0.1.4, `mujoco_vendor` 포함)
 
 ## 실물 하드웨어
-- Arduino Uno + SG90 서보 ×4 (D3, D4, D5, D6). 그리퍼 없음, 팔 끝에 VL53L0X ToF 센서
+- Arduino Uno + SG90 서보 ×4. 그리퍼 없음, 팔 끝에 VL53L0X ToF 센서
+- 배선: base_yaw → D3(채널 a), shoulder_pitch → D4(b), elbow_pitch → D5(c), wrist_pitch → D6(d).
+  서보 전원은 외부 5V 권장, GND는 Uno와 공통.
 - SG90은 위치 피드백이 없다 → 실물의 "상태"는 펌웨어가 보낸 명령 위치의 에코다
 - 시리얼 프로토콜(115200): 명령 `a90b90c90d90e`(deg), 상태 `s90.0,90.0,90.0,90.0`
-  → 펌웨어 `robot_arm/arduino/ros_control/ros_control.ino`
+  → 펌웨어 `arm_hardware/firmware/arm_servo_firmware/arm_servo_firmware.ino` (Uno에 올리는 것은 이것)
+  - 관절 이름을 새 URDF와 맞춰 다시 작성했다. 프로토콜·EEPROM 형식은 예전 스케치(`ros_control.ino`, 삭제함)와
+    같아서 기존 디지털 트윈(`robot_arm` 패키지)도 이 펌웨어로 동작한다.
+  - 컴파일: `arduino-cli compile --fqbn arduino:avr:uno arm_hardware/firmware/arm_servo_firmware`
 - 서보 각도 = 90 + direction × 관절각[deg] + offset → `robot_arm/config/arm_calibration.yaml`
 
 ## 로봇 사양

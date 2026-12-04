@@ -147,7 +147,7 @@ ros2 launch cv_red_center red_center.launch.py
 |---|---|---|
 | `arduino/robot_car_motor` | Arduino Uno | USB 시리얼 전용 |
 | `arduino/robot_car_motor_esp32` | ESP32 DevKit | 라이브러리: `MPU6050` (Electronic Cats, I2Cdev 포함) |
-| `src/robot_arm/robot_arm/arduino/ros_control` | Arduino Uno | 서보 4개 |
+| `src/robot_arm/arm_hardware/firmware/arm_servo_firmware` | Arduino Uno | 로봇팔 서보 4개 (D3~D6) |
 
 ESP32는 업로드 전에 WiFi 설정 파일을 만들어야 합니다. `wifi_config.h`는 git에 올라가지 않습니다.
 
