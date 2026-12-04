@@ -224,7 +224,10 @@ def main(args=None):
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
-        node.destroy_node()
+        try:
+            node.destroy_node()
+        except KeyboardInterrupt:     # 종료 중 두 번째 Ctrl-C
+            pass
         rclpy.try_shutdown()
 
 

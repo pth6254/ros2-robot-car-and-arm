@@ -1,10 +1,11 @@
-# ROS2 Robot Car & Arm: 2WD 로봇카 · 로봇팔 디지털 트윈 · OpenCV 객체 추적
+# ROS2 Robot Car & Arm: 2WD 로봇카 · 4축 로봇암 Sim-to-Real · OpenCV 객체 추적
 
 ![ROS 2 Jazzy](https://img.shields.io/badge/ROS_2-Jazzy-22314E?logo=ros)
 ![Ubuntu 24.04](https://img.shields.io/badge/Ubuntu-24.04-E95420?logo=ubuntu&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![C++](https://img.shields.io/badge/C++-17-00599C?logo=cplusplus)
 ![OpenCV](https://img.shields.io/badge/OpenCV-4-5C3EE8?logo=opencv)
+![MuJoCo](https://img.shields.io/badge/MuJoCo-ros2__control-3B5998)
 ![Arduino / ESP32](https://img.shields.io/badge/Arduino%20%2F%20ESP32-00878F?logo=arduino&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
@@ -14,7 +15,7 @@ ROS 2 Jazzy로 만든 소형 로봇 프로젝트 모음입니다.
 | 패키지 | 언어 | 내용 |
 |---|---|---|
 | [`robot_car`](src/robot_car) | Python | 2륜 차동구동 로봇카: URDF, PyBullet 시뮬레이션, WASD 조종, USB 시리얼 / WiFi(TCP) 브리지, IMU·IR 센서 토픽 |
-| [`robot_arm`](src/robot_arm/robot_arm) | Python | 4축 SG90 로봇팔 디지털 트윈 (명령 vs 실제 상태 비교), 가상 ToF 센서로 만든 간이 2D LiDAR 스캐너 |
+| [`robot_arm/arm_*`](src/robot_arm) | Python · C++ | 4축 SG90 로봇암: 같은 MoveToPose 코드를 mock → MuJoCo → 실물에서 실행 (ros2_control, 해석적 IK), 디지털 트윈, 가상 ToF 2D 스캐너 |
 | [`cv_red_center`](src/cv_red_center) | C++ | OpenCV로 웹캠에서 빨간 물체를 검출해 중심 좌표 발행 (런타임 파라미터 변경 지원) |
 | [`cv_msg`](src/cv_msg) | msg | 커스텀 메시지 `MsgCenter` (x, y) |
 | [`arduino/`](arduino) | C++ (Arduino) | 로봇카 모터 펌웨어: Arduino Uno 버전, ESP32 버전 (WiFi, 자이로 직진 보정, IR 정지, 워치독) |
@@ -66,26 +67,69 @@ ESP32 DevKit (또는 Arduino Uno) · L298N 모터 드라이버 · TT 기어모�
 
 ---
 
-## 2. robot_arm: 로봇팔 디지털 트윈 + ToF 스캐너
+## 2. robot_arm: 4축 로봇암 Sim-to-Real
 
-```
-/command/joint_states (슬라이더 GUI 또는 arm_scanner)
-        │
-        ▼
- [ros_arm_bridge] ── "a90b90c90d90e" ──▶ Arduino ──▶ SG90 ×4
-        ▲                                   │
-        └──────── "s90.0,90.0,90.0,90.0" ◀──┘
-        │
-        ▼
- /joint_states → RViz '실제' 모델     /arm/tracking_error (명령 − 실제)
+**같은 상위 코드를 mock → MuJoCo → 실물에서 수정 없이 실행**하는 것이 목표입니다. 시뮬레이터와 실물의 차이는 ros2_control의 hardware plugin 한 곳에만 두고, 그 위의 IK·동작 계획·응용 노드는 모두 공통입니다.
+
+```mermaid
+flowchart TB
+    C["move_to_pose (명령행)"] -- "/move_to_pose<br/>MoveToPose action" --> M["move_to_pose_server<br/>해석적 IK · 한계 검사 · 30% 속도 제한"]
+    A["arm_apps<br/>슬라이더 조작 · 스캐너"] -- FollowJointTrajectory --> J
+    M -- FollowJointTrajectory --> J["joint_trajectory_controller<br/>(ros2_control, 50 Hz)"]
+    J --> H{"sim_mode"}
+    H -- mock --> HM["mock_components<br/>명령 = 상태"]
+    H -- mujoco --> HJ["mujoco_ros2_control<br/>물리 시뮬레이션"]
+    H -- real --> HR["arm_hardware (C++)<br/>소프트 리밋 · 속도 제한"]
+    HR -- "USB 시리얼<br/>a90.0b7.3c28.2d90.0e" --> U["Arduino Uno<br/>SG90 ×4"]
+    HM & HJ & HR -- /joint_states --> R["RViz<br/>실제 + 명령 고스트"]
 ```
 
-- **명령과 실제를 함께 표시**: RViz에 명령 자세(반투명 고스트, `cmd/*` TF)와 실제 자세(진한 모델)를 겹쳐 그려 추종 오차를 눈으로 볼 수 있습니다.
-- **모드 자동 전환** (`mode:=auto`): 시리얼 장치가 있으면 실물을, 없으면 펌웨어와 같은 속도 제한 모델로 시뮬레이션합니다. 장치를 연결하면 자동으로 전환합니다.
-- **펌웨어**: 서보를 목표 각도로 한 번에 보내지 않고 정해진 속도로 이동시킵니다. 마지막 자세는 EEPROM에 저장해 부팅할 때 팔이 튀지 않게 했습니다.
-- **ToF 스캐너** (`arm_scanner` + `tof_sim`)
-  - base 관절을 왕복 회전시키면서 각 스텝의 거리를 모아 `/scan`(LaserScan)과 `/tof/points`(PointCloud2)를 발행합니다.
-  - 가상 VL53L0X는 TF로 센서 자세를 구해 광선-상자 교차로 거리를 계산합니다. 측정 범위 0.03–1.2 m, 시야각 25°, 노이즈 모델을 흉내 냅니다.
+### 패키지
+
+| 패키지 | 언어 | 내용 |
+|---|---|---|
+| `arm_description` | xacro | 로봇 모델(xacro 하나), 메시, 사양 파일 `arm_params.yaml`, RViz 설정 |
+| `arm_interfaces` | action | `MoveToPose.action` (목표 x, y, z, pitch, 이동 시간) |
+| `arm_motion` | Python | 해석적 IK, MoveToPose 서버·클라이언트 |
+| `arm_control` | yaml | 컨트롤러 설정 (joint_trajectory_controller), mock·실물 launch |
+| `arm_hardware` | C++ | 실물 hardware interface, Uno 펌웨어, 가짜 Arduino(실물 없이 시험) |
+| `arm_mujoco` | Python | xacro → MJCF 자동 생성, MuJoCo launch, 응답 기록·비교·시스템 식별 |
+| `arm_bringup` | launch | `sim_mode:=mock\|mujoco\|real` 하나로 전체 실행 |
+| `arm_apps` | Python | 디지털 트윈(명령 고스트 + 슬라이더 조작), 가상 ToF 센서, 2D 스캐너 |
+
+### 주요 설계
+
+- **로봇 모델은 xacro 하나**: `sim_mode` 인자로 ros2_control hardware plugin만 바뀌고 링크·관절은 그대로입니다. MuJoCo 모델(MJCF)도 손으로 관리하지 않고 실행할 때마다 xacro에서 생성합니다.
+- **수치는 한 파일에서**: 링크 길이, 관절 한계, 서보 보정값, 질량, MuJoCo 서보 모델을 `arm_params.yaml` 하나에 두고 URDF·IK·MJCF·실물 hardware가 모두 여기서 읽습니다.
+- **해석적 IK**: 4축이라 목표를 위치(x, y, z) + 손목 pitch로 받습니다. 최대 4개의 해 중 관절 한계 안에 있으면서 현재 자세에 가장 가까운 해를 고릅니다. FK를 xacro로 만든 URDF와 대조하는 단위 테스트가 있습니다.
+- **안전장치 3겹**
+  - MoveToPose 서버: 관절 한계 밖 목표와 바닥 아래 목표를 거부하고, 속도·가속도 30%에 맞춰 이동 시간을 정합니다.
+  - 실물 hardware(C++): 컨트롤러가 무엇을 보내든 소프트 리밋으로 자르고 속도·가속도를 제한합니다. 펌웨어 상태를 받기 전에는 명령을 보내지 않고, 상태가 1초 끊기면 멈춥니다.
+  - 펌웨어: 서보를 0–180°, 120°/s 이하로만 움직이고, 마지막 자세를 EEPROM에 저장해 부팅할 때 팔이 튀지 않게 합니다.
+- **디지털 트윈**: 궤적 컨트롤러가 내리는 명령(reference)을 반투명 고스트로, 실제 상태를 진한 모델로 RViz에 겹쳐 그립니다. 슬라이더 GUI로 조작할 때는 사용자가 움직인 슬라이더의 관절만 명령해서, GUI가 처음 0을 보내도 팔이 튀지 않습니다.
+- **ToF 스캐너**: base 관절을 왕복 회전하면서 스텝마다 거리를 모아 `/scan`(LaserScan)과 `/tof/points`(PointCloud2)를 발행합니다. 가상 VL53L0X는 TF로 센서 자세를 구해 광선-상자 교차로 거리를 계산합니다(0.03–1.2 m, 시야각 25°, 노이즈 모델).
+- **Sim-to-Real 도구**: 같은 자세 순서를 MuJoCo와 실물에서 기록해 추종 오차·지연을 비교하고, 기록에 맞춰 MuJoCo 서보 파라미터를 추정합니다.
+
+### 하드웨어
+
+Arduino Uno (CH340 호환, `/dev/ttyUSB0`) · SG90 서보 ×4 · 서보용 외부 5V 전원 (AA 4개 등, GND는 Uno와 공통)
+
+| 관절 | Uno 핀 |
+|---|---|
+| base_yaw | D3 |
+| shoulder_pitch | D4 |
+| elbow_pitch | D5 |
+| wrist_pitch | D6 |
+
+### 현재 상태와 한계
+
+- mock과 MuJoCo에서 MoveToPose·디지털 트윈·스캐너가 동작합니다. 실물은 PC ↔ Uno 통신과 명령 실행까지 확인했고, 서보 구동은 아직 확인 중입니다.
+- SG90에는 위치 센서가 없어서, 실물의 "상태"는 펌웨어가 서보에 내보낸 각도입니다. 실제 각도와의 비교에는 별도 측정 수단이 필요합니다.
+- 현재 서보 보정값에서는 shoulder와 elbow가 거의 한쪽으로만 굽어서, 닿는 작업 영역이 −x 쪽입니다.
+- 링크 질량, 관절 한계(기구 간섭), 가속도 상한, MuJoCo 서보 모델은 아직 실측하지 않은 임시값입니다 (`arm_params.yaml`에 `TODO`로 표시).
+- 실물 ToF 센서는 펌웨어가 아직 읽지 않아서 가상 센서만 동작합니다.
+
+자세한 설계와 단계별 진행 기록은 [`src/robot_arm/CLAUDE.md`](src/robot_arm/CLAUDE.md)에 있습니다.
 
 ---
 
@@ -106,7 +150,8 @@ git clone https://github.com/pth6254/ros2-robot-car-and-arm.git
 cd ros2-robot-car-and-arm
 
 # 1) 의존성
-sudo apt install ros-jazzy-desktop ros-jazzy-joint-state-publisher-gui libopencv-dev
+sudo apt install ros-jazzy-desktop ros-jazzy-joint-state-publisher-gui libopencv-dev \
+    ros-jazzy-ros2-control ros-jazzy-ros2-controllers ros-jazzy-xacro ros-jazzy-mujoco-ros2-control
 python3 -m venv --system-site-packages venv
 venv/bin/pip install -r requirements.txt
 
@@ -132,10 +177,18 @@ ros2 launch robot_car bringup.launch.py mode:=real                     # Arduino
 # 로봇카 모델 치수 수정 후 URDF 재생성 + 검사 + 주행 테스트
 python3 tools/build_robot.py
 
-# 로봇팔 디지털 트윈 (Arduino 있으면 실물, 없으면 sim)
-ros2 launch robot_arm display.launch.py
-# 로봇팔 ToF 스캔
-ros2 launch robot_arm scan.launch.py
+# 로봇암: 컨트롤러 + MoveToPose 서버 (sim_mode 만 바꾸면 같은 코드가 다른 대상에서 돈다)
+ros2 launch arm_bringup bringup.launch.py                        # mock (물리 없음)
+ros2 launch arm_bringup bringup.launch.py sim_mode:=mujoco       # MuJoCo
+ros2 launch arm_bringup bringup.launch.py sim_mode:=real velocity_scale:=0.1 acceleration_scale:=0.1   # 실물
+ros2 run arm_motion move_to_pose -- -0.12 0.0 0.15 0             # 목표 x y z [m], pitch [deg]
+
+# 로봇암 디지털 트윈 (실제 + 명령 고스트 + 슬라이더 조작), ToF 스캔
+ros2 launch arm_apps twin.launch.py sim_mode:=mujoco
+ros2 launch arm_apps scan.launch.py
+
+# 로봇암 모델만 보기 (슬라이더로 관절 확인)
+ros2 launch arm_description display.launch.py
 
 # 빨간 물체 추적
 ros2 launch cv_red_center red_center.launch.py
@@ -147,7 +200,7 @@ ros2 launch cv_red_center red_center.launch.py
 |---|---|---|
 | `arduino/robot_car_motor` | Arduino Uno | USB 시리얼 전용 |
 | `arduino/robot_car_motor_esp32` | ESP32 DevKit | 라이브러리: `MPU6050` (Electronic Cats, I2Cdev 포함) |
-| `src/robot_arm/arm_hardware/firmware/arm_servo_firmware` | Arduino Uno | 로봇팔 서보 4개 (D3~D6) |
+| `src/robot_arm/arm_hardware/firmware/arm_servo_firmware` | Arduino Uno | 로봇암 서보 4개 (D3~D6) |
 
 ESP32는 업로드 전에 WiFi 설정 파일을 만들어야 합니다. `wifi_config.h`는 git에 올라가지 않습니다.
 
@@ -167,9 +220,15 @@ cp wifi_config.example.h wifi_config.h   # SSID / 비밀번호 입력 (2.4GHz)
 │   └── robot_car_motor_esp32/    # ESP32 모터 펌웨어 (WiFi, IMU, IR)
 ├── src/
 │   ├── robot_car/                # 로봇카 (launch, urdf, config, rviz, 노드)
-│   ├── robot_arm/
-│   │   ├── robot_arm/            # 로봇팔 디지털 트윈 (launch, urdf, meshes, config, 노드, 펌웨어)
-│   │   └── arm_*/                # 4축 로봇암 Sim-to-Real 프로젝트 (src/robot_arm/CLAUDE.md 참고)
+│   ├── robot_arm/                # 4축 로봇암 (패키지 8개를 담는 폴더)
+│   │   ├── arm_description/      # xacro, 메시, arm_params.yaml, RViz
+│   │   ├── arm_interfaces/       # MoveToPose.action
+│   │   ├── arm_motion/           # IK, MoveToPose 서버·클라이언트
+│   │   ├── arm_control/          # 컨트롤러 설정
+│   │   ├── arm_hardware/         # 실물 hardware interface (C++), Uno 펌웨어
+│   │   ├── arm_mujoco/           # MJCF 생성, MuJoCo, Sim-to-Real 도구
+│   │   ├── arm_bringup/          # sim_mode 하나로 전체 실행
+│   │   └── arm_apps/             # 디지털 트윈, 가상 ToF, 스캐너
 │   ├── cv_red_center/            # OpenCV C++ 노드
 │   └── cv_msg/                   # 커스텀 메시지
 ├── tools/build_robot.py          # YAML → URDF 생성기 + 검사 + 주행 테스트
@@ -180,4 +239,4 @@ cp wifi_config.example.h wifi_config.h   # SSID / 비밀번호 입력 (2.4GHz)
 
 [MIT License](LICENSE)
 
-`robot_arm` 패키지의 일부(브리지 노드, display launch, 로봇팔 펌웨어)는 수업 예제 코드(© 2024 JD edu, MIT License)를 바탕으로 확장했으며, 해당 파일의 원 저작권 표기를 유지했습니다.
+로봇암 펌웨어(`arm_servo_firmware`)는 수업 예제 코드(© 2024 JD edu, MIT License)를 바탕으로 다시 작성했으며, 원 저작권 표기를 유지했습니다.
