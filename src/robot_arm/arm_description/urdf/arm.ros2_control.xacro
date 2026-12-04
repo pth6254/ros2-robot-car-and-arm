@@ -10,7 +10,7 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <xacro:macro name="arm_ros2_control" params="sim_mode joints servo mujoco_model:='' mujoco_headless:=false
-                                               serial_port:=/dev/ttyACM0
+                                               serial_port:=/dev/ttyUSB0
                                                velocity_scale:=0.3 acceleration_scale:=0.3">
 
     <xacro:macro name="arm_joint_interfaces" params="name">

@@ -3,7 +3,7 @@
 #   ros2 launch arm_bringup bringup.launch.py                     # sim_mode:=mock
 #   ros2 launch arm_bringup bringup.launch.py sim_mode:=mujoco    # MuJoCo 창 + RViz
 #   ros2 launch arm_bringup bringup.launch.py sim_mode:=mujoco headless:=true rviz:=false
-#   ros2 launch arm_bringup bringup.launch.py sim_mode:=real port:=/dev/ttyACM0   # 실물
+#   ros2 launch arm_bringup bringup.launch.py sim_mode:=real port:=/dev/ttyUSB0   # 실물
 #
 # 실행 후 (어느 sim_mode 든 같은 명령):
 #   ros2 run arm_motion move_to_pose 0.12 0.0 0.15 0
@@ -27,7 +27,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('sim_mode', default_value='mock', choices=['mock', 'mujoco', 'real'],
                               description='hardware 선택'),
-        DeclareLaunchArgument('port', default_value='/dev/ttyACM0',
+        DeclareLaunchArgument('port', default_value='/dev/ttyUSB0',
                               description='sim_mode:=real 일 때 Arduino 시리얼 포트'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('headless', default_value='false', choices=['true', 'false'],

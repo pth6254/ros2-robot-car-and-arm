@@ -29,7 +29,7 @@
   <xacro:arg name="params_file" default="$(find arm_description)/config/arm_params.yaml"/>
   <xacro:arg name="mujoco_model" default=""/>
   <xacro:arg name="mujoco_headless" default="false"/>
-  <xacro:arg name="serial_port" default="/dev/ttyACM0"/>
+  <xacro:arg name="serial_port" default="/dev/ttyUSB0"/>
   <xacro:arg name="velocity_scale" default="0.3"/>
   <xacro:arg name="acceleration_scale" default="0.3"/>
 

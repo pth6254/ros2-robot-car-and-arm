@@ -21,6 +21,7 @@ MuJoCo → 실물 순서로 돌려서 Sim-to-Real을 검증한다.
 
 ## 실물 하드웨어
 - Arduino Uno + SG90 서보 ×4. 그리퍼 없음, 팔 끝에 VL53L0X ToF 센서
+- 보드는 CH340 칩 호환 Uno → 포트 `/dev/ttyUSB0` (launch 기본값). 고정 경로: `/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0`
 - 배선: base_yaw → D3(채널 a), shoulder_pitch → D4(b), elbow_pitch → D5(c), wrist_pitch → D6(d).
   서보 전원은 외부 5V 권장, GND는 Uno와 공통.
 - SG90은 위치 피드백이 없다 → 실물의 "상태"는 펌웨어가 보낸 명령 위치의 에코다
@@ -111,7 +112,7 @@ MuJoCo → 실물 순서로 돌려서 Sim-to-Real을 검증한다.
   - 액추에이터 이름은 관절 이름과 같아야 한다 (mujoco_ros2_control이 이름으로 연결)
 - [x] 6단계: 실물 — `sim_mode:=real` hardware interface(Arduino 시리얼), 30% 제한, 소프트 리밋 (`arm_hardware`)
   - **실물 Arduino로는 아직 한 번도 돌려보지 않았다.** 가짜 Arduino(pty 펌웨어 에뮬레이터)로만 검증했다.
-  - 실행: `ros2 launch arm_bringup bringup.launch.py sim_mode:=real port:=/dev/ttyACM0`
+  - 실행: `ros2 launch arm_bringup bringup.launch.py sim_mode:=real port:=/dev/ttyUSB0`
   - 실물 없이: `ros2 run arm_hardware fake_arduino.py --link /tmp/fake_arduino --start 90,7.3,28.2,90` 후 `port:=/tmp/fake_arduino`
   - hardware 안전 장치(`CommandLimiter`): 소프트 리밋 clamp + 속도·가속도 상한(30%). 컨트롤러가 무엇을 보내든 적용된다.
   - 시작 시 펌웨어 상태(`s...`)를 받기 전에는 명령을 보내지 않고, 받은 자세에서 정지 상태로 시작한다.

@@ -2,7 +2,7 @@
 #
 #   ros2 launch arm_control control.launch.py                # sim_mode:=mock, RViz 포함
 #   ros2 launch arm_control control.launch.py rviz:=false
-#   ros2 launch arm_control control.launch.py sim_mode:=real port:=/dev/ttyACM0   # 실물
+#   ros2 launch arm_control control.launch.py sim_mode:=real port:=/dev/ttyUSB0   # 실물
 #
 # 궤적 보내기:
 #   /arm_controller/follow_joint_trajectory (control_msgs/action/FollowJointTrajectory)
@@ -77,7 +77,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('sim_mode', default_value='mock', choices=['mock', 'real'],
                               description='hardware plugin 선택 (mujoco 는 arm_mujoco 의 launch)'),
-        DeclareLaunchArgument('port', default_value='/dev/ttyACM0',
+        DeclareLaunchArgument('port', default_value='/dev/ttyUSB0',
                               description='sim_mode:=real 일 때 Arduino 시리얼 포트'),
         DeclareLaunchArgument('velocity_scale', default_value='0.3',
                               description='sim_mode:=real 속도 상한 (최대 속도 대비 비율)'),
